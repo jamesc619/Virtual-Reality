@@ -64,14 +64,14 @@ class Rocket{
 
         this.obj.setAttribute("position",{x:x, z:z});
         
-        // this.obj.addEventListener("click",()=>{
+        // this.obj.addEventListener("click",()=>{              (if the user clicks on the rocket itself, not the button)
         //     this.clicked = true;
         // })
 
         scene.append(this.obj);
     }
     launch(){
-        if(this.clicked){
+
             this.dy+=this.ddy;
             this.y += this.dy;
             this.obj.setAttribute("position",{x:this.x, y:this.y, z:this.z});
@@ -80,9 +80,11 @@ class Rocket{
             //     this.dy=rnd(0,2);
             // }
             this.timer -=this.dtimer;
-            if(this.timer=0){
+            if(this.timer==0){
                 this.done = true;
+                this.timer = 75;
             }
-        }
+        
+        console.log(this.y)
     }
 }

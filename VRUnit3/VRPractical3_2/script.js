@@ -1,5 +1,6 @@
-let scene;
+let scene, rockets=[];
 let rnd = (l,u) => Math.floor(Math.random()*(u-l) + l);
+let launch = false;
 
 
 window.addEventListener("DOMContentLoaded",function() {
@@ -10,22 +11,28 @@ window.addEventListener("DOMContentLoaded",function() {
 
   button.addEventListener("click",function(){
     this.setAttribute("position",{x:this.x, y:0.97, z:this.z});
-    rocket.clicked=true;
+    launch=true;
 
   })
-
-  rocket = new Rocket(0, 0, -3);
-
+  for(let i=-10; i<10;i+=2){
+    rocket = new Rocket(i, 0, -2);
+    rockets.push(rocket);
+  }
   
   loop();
 })
 
 function loop(){
-  rocket.launch();
-  if(rocket.done){
-    button.setAttribute("position",{x:this.x, y:1, z:this.z})
+  for(let rocket of rockets){
+    if(launch){
+    rocket.launch();
+    }
+    if(rocket.done){
+    button.setAttribute("position",{x:button.x, y:1, z:button.z})
   }
-  console.log(rocket.timer)
+  }
+
+
 
     
   window.requestAnimationFrame(loop);
